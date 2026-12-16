@@ -41,7 +41,7 @@ for name, q, by, qe in PRAISED:
     praised.append(it)
 
 # --- menu categories ---
-# names, counts and prices come from the menu itself, so the cards always match menu.html
+# names, counts and prices come from the menu itself, so the cards always match menu
 CARD_IMG = {"cloud": "cloud-caramel-2", "sandwich": "pulled-pork-brioche-2", "portion": "chicken-portion-1",
             "salad": "caesar-salad-1", "dessert": "dessert-oreo-1", "coffee": "coffee-frappe-1"}
 NOUN = {"cloud": ("напитки", "drinks"), "sandwich": ("сандвича", "sandwiches"), "portion": ("порции", "bowls"),
@@ -60,7 +60,7 @@ cat_html = ""
 for i, (cid, img, bg, en, sub, sen) in enumerate(CATS):
     pic = (f'<img src="images/cut/{img}-500.webp" srcset="images/cut/{img}-500.webp 500w, images/cut/{img}-900.webp 900w" sizes="(min-width: 960px) 260px, 44vw" width="900" height="900" alt="" loading="lazy" decoding="async">'
            if img else '<img class="ct-photo" src="images/nest-frappe-600.webp" width="600" height="800" alt="" loading="lazy" decoding="async">')
-    cat_html += f'''        <a class="ct ct--{cid}" href="menu.html#{cid}" data-reveal="{"left" if i % 2 == 0 else "right"}">
+    cat_html += f'''        <a class="ct ct--{cid}" href="menu#{cid}" data-reveal="{"left" if i % 2 == 0 else "right"}">
           <span class="ct-glow" aria-hidden="true"></span>{pic}
           <span class="ct-txt"><b data-en="{en}">{bg}</b><small data-en="{sen}">{sub}</small></span>
           <span class="ct-go" aria-hidden="true">&rarr;</span>
@@ -117,9 +117,9 @@ faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "main
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, _, a, _ in FAQ]}, ensure_ascii=False, indent=2)
 
 ARTS = [
-    ("blog/kolko-protein-na-den.html", "Колко протеин ти трябва на ден?", "How much protein do you need a day?", "article-protein", 1200, "6"),
-    ("blog/makrosi-za-nachinaeshti.html", "Макроси за начинаещи", "Macros for beginners", "article-macros", 1200, "5"),
-    ("blog/zdravoslovno-hranene-navan.html", "Как да се храниш здравословно, когато ядеш навън", "Eating well when you eat out", "article-eatout", 1200, "5"),
+    ("blog/kolko-protein-na-den", "Колко протеин ти трябва на ден?", "How much protein do you need a day?", "article-protein", 1200, "6"),
+    ("blog/makrosi-za-nachinaeshti", "Макроси за начинаещи", "Macros for beginners", "article-macros", 1200, "5"),
+    ("blog/zdravoslovno-hranene-navan", "Как да се храниш здравословно, когато ядеш навън", "Eating well when you eat out", "article-eatout", 1200, "5"),
 ]
 arts = "".join(f'''        <a class="art-card" href="{h}" data-reveal="up"><div class="art-img">{photo(img, "(min-width: 960px) 360px, 90vw", "", 1600, ih)}</div><span class="art-meta">{m} <span data-en="min read">мин четене</span></span><h3 data-en="{te}">{t}</h3></a>
 ''' for h, t, te, img, ih, m in ARTS)
@@ -136,7 +136,7 @@ def lo(cid):
 OFFICE = [("portion", "chicken-portion-1", "Протеинови порции", "Protein bowls", "Басмати ориз, месо или риба и зеленчуци", "Basmati rice, meat or fish and vegetables"),
           ("salad", "salmon-salad-1", "Салати", "Salads", "Големи салати с протеинов дресинг", "Big salads with a protein dressing"),
           ("sandwich", "turkey-brioche-2", "Бриош сандвичи", "Brioche sandwiches", "Протеинов бриош, изпечен при нас", "Protein brioche baked in-house")]
-office = "".join(f'''          <a class="of-card" href="menu.html#{cid}" data-reveal="up">
+office = "".join(f'''          <a class="of-card" href="menu#{cid}" data-reveal="up">
             <span class="of-img"><img src="images/cut/{img}-500.webp" width="500" height="500" alt="" loading="lazy" decoding="async"></span>
             <b data-en="{en}">{bg}</b><span data-en="{den}">{dbg}</span>
             <em data-en="from {price_en(lo(cid))}">от {price_bg(lo(cid))}</em>
@@ -157,7 +157,7 @@ body = f'''<body>
       <a href="#reviews" class="hero-rating"><span class="hr-stars">{STAR * 5}</span><b>5,0</b><span data-en="{TOTAL_REVIEWS} reviews on Google">{TOTAL_REVIEWS} отзива в Google</span></a>
       <h1 class="hero-h1" data-en="Healthy &amp;<br>Delicious">Здравословно &amp;<br>Вкусно</h1>
       <div class="hero-btns">
-        <a href="menu.html" class="btn btn--delivery btn--lg" data-en="View the menu">Виж менюто</a>
+        <a href="menu" class="btn btn--delivery btn--lg" data-en="View the menu">Виж менюто</a>
       </div>
     </div>
     <a href="#praised" class="hero-scroll" aria-label="Надолу"><i></i></a>
@@ -194,7 +194,7 @@ body = f'''<body>
         <h2 data-en="A tasty lunch<br>for the whole team.">Вкусен обяд<br>за целия екип.</h2>
         <p data-en="Protein bowls, salads and brioche sandwiches — every dish with its calories and macros. Pick from the menu and order for the office, or call us and pick the order up.">Протеинови порции, салати и бриош сандвичи — всяко ястие с калории и макроси. Избери от менюто и поръчай за офиса или ни се обади и вземи поръчката от място.</p>
         <div class="office-btns">
-          <a class="btn btn--delivery" href="menu.html" data-en="View the menu">Виж менюто</a>
+          <a class="btn btn--delivery" href="menu" data-en="View the menu">Виж менюто</a>
           <a class="btn btn--dark" href="tel:+359892632470">{CALL}<span>+359 892 632 470</span></a>
         </div>
       </div>
@@ -209,7 +209,7 @@ body = f'''<body>
         <span class="kicker" data-en="Know what you eat">Знаеш какво ядеш</span>
         <h2 data-en="Every dish comes<br>with its numbers.">Всяко ястие идва<br>със своите числа.</h2>
         <p data-en="The menu lists approximate calories, protein, carbs and fat for every dish, calculated from our recipes.">В менюто до всяко ястие има приблизителни калории, протеин, въглехидрати и мазнини, изчислени по рецептите ни.</p>
-        <a href="menu.html" class="btn btn--dark" data-en="Open the menu">Отвори менюто</a>
+        <a href="menu" class="btn btn--dark" data-en="Open the menu">Отвори менюто</a>
       </div>
       <div class="nlabel" data-reveal="right" aria-label="Хранителни стойности: Пилешка порция">
         <img class="nlabel-img" src="images/cut/chicken-portion-1-500.webp" alt="" width="500" height="500" loading="lazy">
@@ -228,7 +228,7 @@ body = f'''<body>
     <div class="container">
       <div class="sec-head">
         <div data-reveal="left"><span class="kicker" data-en="The menu">Менюто</span><h2 data-en="What's on the menu.">Какво има в менюто.</h2></div>
-        <a href="menu.html" class="sec-link" data-reveal="right" data-en="Full menu &rarr;">Цялото меню &rarr;</a>
+        <a href="menu" class="sec-link" data-reveal="right" data-en="Full menu &rarr;">Цялото меню &rarr;</a>
       </div>
       <div class="ct-grid">
 {cat_html}      </div>

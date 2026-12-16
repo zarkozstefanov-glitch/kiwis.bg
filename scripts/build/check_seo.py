@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "gen"))
-from seo import BASE, PAGES, parse  # noqa: E402
+from seo import BASE, PAGES, output_file, parse  # noqa: E402
 
 
 def check(out):
@@ -14,7 +14,7 @@ def check(out):
     indexable = set()
     for bg, cfg in PAGES.items():
         for lang, route in (("bg", bg), ("en", cfg["en"])):
-            file = out / (route.lstrip("/") + ("index.html" if route.endswith("/") else ""))
+            file = output_file(out, route)
             if not file.exists():
                 errors.append(f"Missing page: {route}")
                 continue
@@ -58,12 +58,14 @@ def check(out):
                 for key in ("href", "src", "data-alt", "data-full"):
                     value = n.attrs.get(key, "")
                     parsed = urlsplit(value)
+                    if key == "href" and parsed.path.endswith(".html") and (value.startswith("/") or parsed.netloc in ("kiwis.bg", "www.kiwis.bg")):
+                        errors.append(f"Public HTML link still has an extension in {route}: {value}")
                     if parsed.netloc in ("kiwis.bg", "www.kiwis.bg") or value.startswith("/"):
                         path = parsed.path
                         if not path or path == "/":
                             continue
                         target = out / (path.lstrip("/") + ("index.html" if path.endswith("/") else ""))
-                        if not target.is_file():
+                        if not target.is_file() and not output_file(out, path).is_file():
                             errors.append(f"Broken local {key} in {route}: {value}")
             ids = [n["@id"] for n in schema_nodes if isinstance(n, dict) and "@id" in n]
             if len(ids) != len(set(ids)):

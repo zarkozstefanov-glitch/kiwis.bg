@@ -35,7 +35,7 @@ ARTICLES = [
 </tbody></table></div>
 
 <h2>Как изглежда това в чинията</h2>
-<p>Едно хранене с 30 – 45 г протеин те води доста напред. В <a href="/menu.html">менюто на Kiwi's</a> всяко ястие е с приблизителни макроси — например пилешката порция е около 60 г протеин, салата Цезар около 44 г, а протеиновите десерти в кен около 20 – 22 г.</p>
+<p>Едно хранене с 30 – 45 г протеин те води доста напред. В <a href="/menu">менюто на Kiwi's</a> всяко ястие е с приблизителни макроси — например пилешката порция е около 60 г протеин, салата Цезар около 44 г, а протеиновите десерти в кен около 20 – 22 г.</p>
 
 <div class="note"><strong>Важно:</strong> това е обща информация, не медицински съвет. Ако имаш бъбречно заболяване, си бременна или имаш специфичен здравословен проблем, консултирай се с лекар или диетолог.</div>
 """,
@@ -83,7 +83,7 @@ ARTICLES = [
 <li>Гледай калориите като общ бюджет за деня, не като забрана.</li>
 <li>Избирай въглехидрати със сито: ориз, зеленчуци, плодове, пълнозърнести.</li>
 </ul>
-<p>В <a href="/menu.html">нашето меню</a> до всяко ястие има kcal, протеин, въглехидрати и мазнини, така че лесно си правиш сметката.</p>
+<p>В <a href="/menu">нашето меню</a> до всяко ястие има kcal, протеин, въглехидрати и мазнини, така че лесно си правиш сметката.</p>
 <div class="note">Информацията е обща и не замества съвет от лекар или диетолог.</div>
 """,
   "sources": [
@@ -119,7 +119,7 @@ ARTICLES = [
 <p>Целта на СЗО е поне <strong>400 г плодове и зеленчуци на ден</strong>. Салата към основното или порция с много зеленчуци покриват голяма част от това.</p>
 
 <h2>7. Знай какво ядеш</h2>
-<p>Най-лесно е, когато заведението ти казва хранителните стойности. В <a href="/menu.html">менюто на Kiwi's</a> всяко ястие е с приблизителни калории и макроси.</p>
+<p>Най-лесно е, когато заведението ти казва хранителните стойности. В <a href="/menu">менюто на Kiwi's</a> всяко ястие е с приблизителни калории и макроси.</p>
 <div class="note">Информацията е обща и не замества съвет от лекар или диетолог.</div>
 """,
   "sources": [
@@ -185,8 +185,8 @@ def shell(title, desc, canon, body, ld, og_img="/images/og-image.jpg"):
 PUB = {"@type": "Organization", "@id": "https://kiwis.bg/#restaurant", "name": "Kiwi's", "url": "https://kiwis.bg/", "logo": {"@type": "ImageObject", "url": "https://kiwis.bg/images/logo.png"}}
 
 for a in ARTICLES:
-    canon = f"/blog/{a['slug']}.html"
-    others = "".join(f'<li><a href="/blog/{o["slug"]}.html">{H.escape(o["title"])}</a></li>' for o in ARTICLES if o is not a)
+    canon = f"/blog/{a['slug']}"
+    others = "".join(f'<li><a href="/blog/{o["slug"]}">{H.escape(o["title"])}</a></li>' for o in ARTICLES if o is not a)
     src = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{H.escape(t)}</a></li>' for t, u in a["sources"])
     body = f'''    <article class="post">
       <div class="container post-head">
@@ -201,7 +201,7 @@ for a in ARTICLES:
         <aside class="sources"><h2>Източници</h2><ol>{src}</ol></aside>
         <div class="post-cta">
           <div><strong>Гладен ли си?</strong><span>Протеинова храна с калории и макроси на всяко ястие — ул. „Никола Карев“ 14, Пловдив.</span></div>
-          <div class="post-cta-btns">{delivery_links()}<a class="btn btn--dark" href="/menu.html">Виж менюто</a></div>
+          <div class="post-cta-btns">{delivery_links()}<a class="btn btn--dark" href="/menu">Виж менюто</a></div>
         </div>
         <aside class="more"><h2>Още статии</h2><ul>{others}</ul></aside>
       </div>
@@ -218,7 +218,7 @@ for a in ARTICLES:
     open(f"{OUT}/{a['slug']}.html", "w", encoding="utf-8").write(
         shell(f"{a['title']} | Kiwi's Пловдив", a["desc"], canon, body, ld, f"/images/{a['img']}.jpg"))
 
-cards = "".join(f'''        <a class="art-card" href="/blog/{a["slug"]}.html">
+cards = "".join(f'''        <a class="art-card" href="/blog/{a["slug"]}">
           <div class="art-img">{pic(a["img"], a["w"], a["h"], "(min-width: 900px) 360px, 90vw")}</div>
           <span class="art-meta">{a["mins"]} мин четене</span>
           <h2>{H.escape(a["title"])}</h2>
@@ -236,7 +236,7 @@ body = f'''    <section class="post">
 {cards}      </div>
     </section>'''
 ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Статии на Kiwi's", "url": "https://kiwis.bg/blog/", "inLanguage": "bg", "publisher": PUB,
-      "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f"https://kiwis.bg/blog/{a['slug']}.html", "datePublished": TODAY} for a in ARTICLES]}
+      "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f"https://kiwis.bg/blog/{a['slug']}", "datePublished": TODAY} for a in ARTICLES]}
 open(f"{OUT}/index.html", "w", encoding="utf-8").write(
     shell("Статии за здравословно хранене и протеин | Kiwi's Пловдив", "Колко протеин ти трябва, какво са макросите и как да се храниш здравословно навън — статии от Kiwi's Пловдив с източници.", "/blog/", body, ld))
 print("blog ok")

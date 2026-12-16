@@ -13,16 +13,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/" />
   </url>
   <url>
-    <loc>https://kiwis.bg/menu.html</loc>
-    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/menu.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/menu.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/menu.html" />
+    <loc>https://kiwis.bg/menu</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/menu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/menu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/menu" />
   </url>
   <url>
-    <loc>https://kiwis.bg/en/menu.html</loc>
-    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/menu.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/menu.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/menu.html" />
+    <loc>https://kiwis.bg/en/menu</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/menu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/menu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/menu" />
   </url>
   <url>
     <loc>https://kiwis.bg/blog/</loc>
@@ -37,39 +37,39 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/" />
   </url>
   <url>
-    <loc>https://kiwis.bg/blog/kolko-protein-na-den.html</loc>
-    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/kolko-protein-na-den.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/how-much-protein-per-day.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/kolko-protein-na-den.html" />
+    <loc>https://kiwis.bg/blog/kolko-protein-na-den</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/kolko-protein-na-den" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/how-much-protein-per-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/kolko-protein-na-den" />
   </url>
   <url>
-    <loc>https://kiwis.bg/en/blog/how-much-protein-per-day.html</loc>
-    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/kolko-protein-na-den.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/how-much-protein-per-day.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/kolko-protein-na-den.html" />
+    <loc>https://kiwis.bg/en/blog/how-much-protein-per-day</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/kolko-protein-na-den" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/how-much-protein-per-day" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/kolko-protein-na-den" />
   </url>
   <url>
-    <loc>https://kiwis.bg/blog/makrosi-za-nachinaeshti.html</loc>
-    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/makrosi-za-nachinaeshti.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/macros-for-beginners.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/makrosi-za-nachinaeshti.html" />
+    <loc>https://kiwis.bg/blog/makrosi-za-nachinaeshti</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/makrosi-za-nachinaeshti" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/macros-for-beginners" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/makrosi-za-nachinaeshti" />
   </url>
   <url>
-    <loc>https://kiwis.bg/en/blog/macros-for-beginners.html</loc>
-    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/makrosi-za-nachinaeshti.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/macros-for-beginners.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/makrosi-za-nachinaeshti.html" />
+    <loc>https://kiwis.bg/en/blog/macros-for-beginners</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/makrosi-za-nachinaeshti" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/macros-for-beginners" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/makrosi-za-nachinaeshti" />
   </url>
   <url>
-    <loc>https://kiwis.bg/blog/zdravoslovno-hranene-navan.html</loc>
-    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/zdravoslovno-hranene-navan.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/healthy-eating-out.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/zdravoslovno-hranene-navan.html" />
+    <loc>https://kiwis.bg/blog/zdravoslovno-hranene-navan</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/zdravoslovno-hranene-navan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/healthy-eating-out" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/zdravoslovno-hranene-navan" />
   </url>
   <url>
-    <loc>https://kiwis.bg/en/blog/healthy-eating-out.html</loc>
-    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/zdravoslovno-hranene-navan.html" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/healthy-eating-out.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/zdravoslovno-hranene-navan.html" />
+    <loc>https://kiwis.bg/en/blog/healthy-eating-out</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://kiwis.bg/blog/zdravoslovno-hranene-navan" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://kiwis.bg/en/blog/healthy-eating-out" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kiwis.bg/blog/zdravoslovno-hranene-navan" />
   </url>
 </urlset>

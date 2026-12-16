@@ -4,6 +4,7 @@
   "installCommand": "",
   "buildCommand": "bash scripts/build.sh",
   "outputDirectory": "dist",
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/(.*)",

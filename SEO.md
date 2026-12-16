@@ -2,11 +2,11 @@
 
 ## В сайта
 
-- BG и EN имат отделни HTML адреси: `/` и `/en/`, `/menu.html` и `/en/menu.html`, `/blog/` и `/en/blog/`, както и по три статии на всеки език. Поверителността и 404 също имат преводи, но са `noindex`.
+- BG и EN имат отделни адреси без `.html`: `/` и `/en/`, `/menu` и `/en/menu`, `/blog/` и `/en/blog/`, както и по три статии на всеки език. Поверителността и 404 също имат преводи, но са `noindex`.
 - Всяка индексируема страница има собствен canonical, уникални title и description, Open Graph/Twitter мета тагове и взаимни `hreflang="bg"`, `hreflang="en"`, `hreflang="x-default"` връзки. Езиковите бутони и вътрешните линкове сочат към реални HTML адреси.
 - `sitemap.xml` съдържа 12 индексируеми адреса и езиковите им алтернативи. Няма автоматично измислена дата `lastmod` при всеки deploy.
 - JSON-LD съдържа Restaurant, Menu, Blog/Article, WebSite/WebPage и breadcrumb данни според страницата. Статистиката за Google отзивите не е добавена като `aggregateRating` на собствения сайт.
-- Apache пренасочва HTTP, `www` и `index.html` вариантите с 301. `/api/` и `/admin/` са изключени от robots.txt, PHP отговорите получават `X-Robots-Tag: noindex`. Дублиращото Vercel копие също получава `noindex`.
+- Apache пренасочва HTTP, `www`, `index.html` и старите `.html` адреси с 301. Vercel използва `cleanUrls`. `/api/` и `/admin/` са изключени от robots.txt, PHP отговорите получават `X-Robots-Tag: noindex`. Дублиращото Vercel копие също получава `noindex`.
 - `./scripts/build.sh` изпълнява проверка за canonical/hreflang, sitemap, вътрешни линкове и валиден JSON-LD. Проверката покрива 16 HTML страници.
 
 ## Публични препратки и профили

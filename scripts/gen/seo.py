@@ -16,6 +16,14 @@ CONTENT = json.loads((HERE / "english_content.json").read_text())
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
 
+def output_file(out, route):
+    """Map a public URL to the HTML file served by Apache/Vercel."""
+    return Path(out) / (route.lstrip("/") + ("index.html" if route.endswith("/") else ".html"))
+
+
+LEGACY_ROUTES = {"/" + cfg["file"]: route for route, cfg in PAGES.items() if not route.endswith("/")}
+
+
 class Node:
     def __init__(self, tag="", attrs=(), children=None):
         self.tag, self.attrs, self.children = tag, dict(attrs), children or []
@@ -165,6 +173,7 @@ def local_url(value, bg_route, english):
     route = u.path
     if route.endswith("/index.html"):
         route = route[:-10]
+    route = LEGACY_ROUTES.get(route, route)
     if english and route in PAGES:
         route = PAGES[route]["en"]
     return urlunsplit(("", "", route, u.query, u.fragment))
@@ -298,7 +307,7 @@ def main(out):
         source = (out / cfg["file"]).read_text()
         for lang in ("bg", "en"):
             url = route if lang == "bg" else cfg["en"]
-            file = out / (url.lstrip("/") + ("index.html" if url.endswith("/") else ""))
+            file = output_file(out, url)
             file.parent.mkdir(parents=True, exist_ok=True)
             file.write_text(build_document(source, route, cfg, lang))
     ns, xhtml = "http://www.sitemaps.org/schemas/sitemap/0.9", "http://www.w3.org/1999/xhtml"

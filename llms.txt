@@ -24,7 +24,7 @@ Kiwi's is a new healthy food and drinks spot in Plovdiv, Bulgaria (14 Nikola Kar
 ## Страници
 
 - [Начало](https://kiwis.bg/): за Kiwi's, категории от менюто, адрес и карта
-- [Меню с цени](https://kiwis.bg/menu.html): пълното меню с грамаж, цени, калории и макроси
+- [Меню с цени](https://kiwis.bg/menu): пълното меню с грамаж, цени, калории и макроси
 - [Статии](https://kiwis.bg/blog/): колко протеин ти трябва, макроси за начинаещи, здравословно хранене навън
 
 ## Меню

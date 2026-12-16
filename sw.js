@@ -6,7 +6,7 @@ const V = '__V__';
 const PAGES = 'kiwis-pages-' + V, ASSETS = 'kiwis-assets-v2';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(PAGES).then(c => c.addAll(['/', '/menu.html'].map(path => new Request(new URL(path, self.location.origin), { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(PAGES).then(c => c.addAll(['/', '/menu'].map(path => new Request(new URL(path, self.location.origin), { cache: 'reload' })))).catch(() => {}).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

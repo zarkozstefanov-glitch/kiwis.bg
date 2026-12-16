@@ -67,7 +67,7 @@ def viewer(vid, items, prefix="", scroll=False, show_menu_link=False, heading_le
                      f'<cite>— {e(it["quote_by"])}, <span data-en="Google review">отзив в Google</span></cite></blockquote>')
         weight = f'<span class="pv-w">{e(it["w"])}</span>' if it.get("w") else ""
         delivery_btn = delivery_links() if delivery else ""
-        menu_link = (f'<a class="btn btn--line pv-more" href="{prefix}menu.html#{it["cat"]}" data-en="See in menu">Виж в менюто</a>'
+        menu_link = (f'<a class="btn btn--line pv-more" href="{prefix}menu#{it["cat"]}" data-en="See in menu">Виж в менюто</a>'
                      if show_menu_link and it.get("cat") else "")
         panels += f'''<article class="pv-panel{' is-on' if i == 0 else ''}" data-i="{i}" id="{vid}-{i}"{'' if i == 0 else ' aria-hidden="true"'}>
           <div class="pv-meta"><span class="pv-num">{i + 1:02d}<small> / {n:02d}</small></span>{badge}</div>
@@ -134,13 +134,13 @@ def links(page):
     """page: 'home' | 'menu' | 'blog'. Returns (href for home, list of nav links)."""
     if page == "home":
         h, a = "#", lambda x: "#" + x
-        m, b, img = "menu.html", "blog/", "images/"
+        m, b, img = "menu", "blog/", "images/"
     elif page == "menu":
-        h, a = "index.html", lambda x: "index.html#" + x
-        m, b, img = "menu.html", "blog/", "images/"
+        h, a = "/", lambda x: "/#" + x
+        m, b, img = "menu", "blog/", "images/"
     else:
         h, a = "/", lambda x: "/#" + x
-        m, b, img = "/menu.html", "/blog/", "/images/"
+        m, b, img = "/menu", "/blog/", "/images/"
     # "Меню" is the last link, right next to the language switch and the order button
     L = [(a("about"), "За нас", "About", ""), (a("reviews"), "Отзиви", "Reviews", ""), (b, "Статии", "Articles", "blog"),
          (a("visit"), "Контакти", "Contact", ""), (m, "Меню", "Menu", "menu")]
@@ -151,7 +151,7 @@ def nav(page):
     home, L, img = links(page)
     items = "".join(f'<a href="{u}" data-en="{en}"{" aria-current=\"page\" class=\"is-current\"" if k and k == page else ""}>{bg}</a>' for u, bg, en, k in L)
     if page == "home":
-        cta = '<a href="menu.html" class="nav-cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-en="Menu">Меню</span></a>'
+        cta = '<a href="menu" class="nav-cta"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span data-en="Menu">Меню</span></a>'
     else:
         cta = '<a href="/" class="nav-cta" data-back><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-en="Back">Назад</span></a>'
     mm_cta = delivery_links("mm-cta")
@@ -193,7 +193,7 @@ def footer(page):
         <a href="{IG}" target="_blank" rel="noopener" class="ft-ig">{IG_ICON}<span>Instagram</span></a>
         <a href="{FB}" target="_blank" rel="noopener" class="ft-ig">{FB_ICON}<span>Facebook</span></a>
         <a href="tel:+359892632470">+359 892 632 470</a>
-        <a href="/privacy.html" data-en="Privacy">Поверителност</a>
+        <a href="/privacy" data-en="Privacy">Поверителност</a>
       </nav>
       <p class="footer-copy">&copy; 2026 KiWi'S</p>
     </div>

@@ -75,7 +75,7 @@ js = r"""/* "Join the Kiwi's family" — newsletter card (see /api/subscribe.php
         '<label><span>' + t('last') + '</span><input name="last" autocomplete="family-name" maxlength="60" required></label></div>' +
         '<label><span>' + t('email') + '</span><input name="email" type="email" autocomplete="email" maxlength="160" required></label>' +
         '<label class="kj-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>' +
-        '<label class="kj-check"><input type="checkbox" name="consent" required><span>' + t('consent') + ' <a href="/privacy.html">' + t('privacy') + '</a></span></label>' +
+        '<label class="kj-check"><input type="checkbox" name="consent" required><span>' + t('consent') + ' <a href="/privacy">' + t('privacy') + '</a></span></label>' +
         '<p class="kj-msg" role="status" aria-live="polite"></p>' +
         '<div class="kj-btns"><button class="kj-go" type="submit">' + t('go') + '</button><button class="kj-later" type="button">' + t('later') + '</button></div>' +
       '</form>';

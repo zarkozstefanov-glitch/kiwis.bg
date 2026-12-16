@@ -43,7 +43,7 @@ while read -r ref; do
   path="${ref%%[?#]*}"
   path="${path#/}"
   [[ -z "$path" ]] && continue
-  if [[ ! -e "$OUT/$path" ]]; then
+  if [[ ! -e "$OUT/$path" && ! -e "$OUT/$path.html" ]]; then
     echo "Missing asset: $ref"; fail=1
   fi
 done <<< "$refs"

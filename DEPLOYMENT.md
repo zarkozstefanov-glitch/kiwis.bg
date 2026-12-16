@@ -59,7 +59,7 @@ git push origin main      # deploy-ва предишното състояние
 - Ако deploy-ът не може да се свърже: проверете дали FTP паролата е вярна и дали FTPS не е блокиран.
 
 ## 10. SEO след deploy
-- `.htaccess` пренасочва HTTP, `www` и `index.html` вариантите към каноничните адреси. Провери ги с `curl -I`.
+- `.htaccess` пренасочва HTTP, `www`, `index.html` и старите `.html` адреси към каноничните адреси без разширение. Провери с `curl -I https://kiwis.bg/menu.html` (301 към `/menu`) и `curl -I https://kiwis.bg/menu` (200).
 - Публичният `https://kiwis.bg/sitemap.xml` съдържа BG/EN адресите и reciprocal `hreflang`.
 - Подай sitemap в Google Search Console и Bing Webmaster Tools от акаунта на собственика. Няма свързан акаунт за автоматично подаване.
 - Поддържай сайта, менюто, телефона и социалните линкове в Google Business Profile и външните директории.

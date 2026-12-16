@@ -6,7 +6,7 @@ cats = json.load(open(f"{S}/menu_data.json"))
 BASE = "https://kiwis.bg/"
 VEG = {"Вегетариански Бриош", "Вегетарианска порция", "Вегетарианска салата"}
 
-BACK = '<a class="back-link back-link--dark" href="index.html" data-back aria-label="Назад"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>'
+BACK = '<a class="back-link back-link--dark" href="/" data-back aria-label="Назад"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a>'
 NOUN = {"cloud": ("напитки", "drinks"), "sandwich": ("сандвича", "sandwiches"), "portion": ("порции", "bowls"),
         "salad": ("салати", "salads"), "dessert": ("десерта", "desserts")}
 SUBS = {
@@ -58,7 +58,7 @@ for c in cats:
             if it["bg"] in VEG:
                 d["suitableForDiet"] = "https://schema.org/VegetarianDiet"
             items_ld.append(d)
-        ld_sections.append({"@type": "MenuSection", "name": c["bg"], "url": f"{BASE}menu.html#{cid}", "hasMenuItem": items_ld})
+        ld_sections.append({"@type": "MenuSection", "name": c["bg"], "url": f"{BASE}menu#{cid}", "hasMenuItem": items_ld})
     else:
         rows = "".join(f'<li><span data-en="{e(en)}">{e(bg)}</span><b data-en="{price_en(pr)}">{price_bg(pr)}</b></li>' for en, bg, pr in c["rows"])
         sections_html += f'''
@@ -69,10 +69,10 @@ for c in cats:
       </div>
     </section>
 '''
-        ld_sections.append({"@type": "MenuSection", "name": c["bg"], "url": f"{BASE}menu.html#{cid}", "hasMenuItem": [
+        ld_sections.append({"@type": "MenuSection", "name": c["bg"], "url": f"{BASE}menu#{cid}", "hasMenuItem": [
             {"@type": "MenuItem", "name": bg, "offers": {"@type": "Offer", "price": f"{float(pr):.2f}", "priceCurrency": "EUR"}} for en, bg, pr in c["rows"]]})
 
-ld = {"@context": "https://schema.org", "@type": "Menu", "@id": f"{BASE}menu.html#menu", "name": "Меню на Kiwi's", "url": f"{BASE}menu.html",
+ld = {"@context": "https://schema.org", "@type": "Menu", "@id": f"{BASE}menu#menu", "name": "Меню на Kiwi's", "url": f"{BASE}menu",
       "inLanguage": "bg", "isPartOf": {"@type": "Restaurant", "@id": f"{BASE}#restaurant", "name": "Kiwi's"}, "hasMenuSection": ld_sections}
 
 old = open(OUT, encoding="utf-8").read()

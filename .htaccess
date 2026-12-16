@@ -17,6 +17,16 @@ AddDefaultCharset UTF-8
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://kiwis.bg%{REQUEST_URI} [L,R=301]
 
+  # Redirect old public HTML URLs, while keeping their files for internal serving.
+  RewriteCond %{THE_REQUEST} \s/+[^\s?]+\.html(?:[\s?]) [NC]
+  RewriteRule ^(?!404\.html$)(.+)\.html$ /$1 [L,R=301,NE]
+
+  # Extensionless public URLs serve the matching HTML file.
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+
   # Smaller images: browsers that accept AVIF get the .avif made by scripts/gen/avif.py
   RewriteCond %{HTTP_ACCEPT} image/avif
   RewriteCond %{REQUEST_FILENAME}.avif -f
@@ -109,4 +119,4 @@ AddDefaultCharset UTF-8
   </IfModule>
 </Files>
 # old link
-RedirectMatch 301 ^/privacy\.php$ /privacy.html
+RedirectMatch 301 ^/privacy\.php$ /privacy
