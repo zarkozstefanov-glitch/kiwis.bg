@@ -5,6 +5,7 @@
 (function () {
   'use strict';
 
+  var XM = (function () { var d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 10) || /[?&]xmas\b/.test(location.search); })();
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
   var fromOwnPage = document.referrer.indexOf(location.origin + '/') === 0 && !(nav && nav.type === 'reload');
@@ -244,8 +245,52 @@
     ctx.translate(-LOGO.neck.x, -LOGO.neck.y);
     ctx.fill(LOGO.head, 'evenodd');
     ctx.stroke(LOGO.head);
+    if (XM) drawHat();
     ctx.restore();
 
+    ctx.restore();
+  }
+
+  // ---------- Christmas: Santa hat (logo units, rides on the head) + snow ----------
+  var HAT = { cone: new Path2D('M-6.4,0.4 C-6,-5 -9,-8.5 -13.5,-9 C-8,-12.5 4,-9 6.6,0.4 Z') };
+  function drawHat() {
+    ctx.save();
+    ctx.translate(12.6, -38.7);
+    ctx.rotate(-10 * Math.PI / 180);
+    ctx.fillStyle = '#c4302b';
+    ctx.fill(HAT.cone);
+    ctx.fillStyle = '#FAF6F0';
+    ctx.strokeStyle = '#e4dccb';
+    ctx.lineWidth = 0.3;
+    ctx.beginPath(); ctx.arc(-13.8, -9, 1.9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(-7.4, -1.2, 14.8, 3.2, 1.6); else ctx.rect(-7.4, -1.2, 14.8, 3.2);
+    ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+  // snow in the logo's olive, so it reads on the cream background (Math.random: keeps the seeded shapes unchanged)
+  var snowFlakes = [];
+  for (var si = 0; si < 70; si++) snowFlakes.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.6, v: 0.05 + Math.random() * 0.09, ph: Math.random() * 6.3, star: Math.random() < 0.25 });
+  function drawSnow(t) {
+    ctx.save();
+    ctx.fillStyle = C.ink;
+    ctx.strokeStyle = C.ink;
+    var u = Math.min(W, H) / 100;
+    for (var i = 0; i < snowFlakes.length; i++) {
+      var f = snowFlakes[i];
+      var y = ((f.y + t * f.v) % 1.08 - 0.04) * H;
+      var x = f.x * W + Math.sin(t * 1.4 + f.ph) * 2.2 * u;
+      ctx.globalAlpha = 0.22;
+      if (f.star) {
+        var r = f.r * u * 1.4;
+        ctx.lineWidth = 0.22 * u;
+        ctx.beginPath();
+        for (var a = 0; a < 3; a++) { var an = a * Math.PI / 3 + t * 0.6 + f.ph; ctx.moveTo(x - Math.cos(an) * r, y - Math.sin(an) * r); ctx.lineTo(x + Math.cos(an) * r, y + Math.sin(an) * r); }
+        ctx.stroke();
+      } else {
+        ctx.beginPath(); ctx.arc(x, y, f.r * u * 0.45, 0, Math.PI * 2); ctx.fill();
+      }
+    }
     ctx.restore();
   }
 
@@ -392,6 +437,7 @@
     ctx.globalAlpha = 1;
     ctx.fillStyle = C.bg;
     ctx.fillRect(0, 0, W, H);
+    if (XM) drawSnow(t);
 
     var dx = L.cx, dy = L.cy;
     var Rmax = Math.hypot(W / 2, H / 2) / 0.8 + 10;

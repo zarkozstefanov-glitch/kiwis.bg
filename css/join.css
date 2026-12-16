@@ -72,3 +72,6 @@
 .kj-toast.in { opacity: 1; transform: translate(-50%, 0); }
 .kj-toast .kj-bird { width: 46px; height: 38px; }
 @media (max-width: 560px) { .kj-bird { width: 74px; height: 60px; } }
+
+.kj-hat { display: none; }
+.xm .kj-hat { display: inline; }

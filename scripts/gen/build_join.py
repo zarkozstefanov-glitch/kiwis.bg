@@ -14,7 +14,12 @@ svg = (
     f'<path class="kj-leg kj-leg--b" d="{P["backLeg"]}"/>'
     f'<path class="kj-leg kj-leg--f" d="{P["frontLeg"]}"/>'
     f'<path d="{P["body"]}" fill-rule="evenodd"/>'
-    f'<g class="kj-head"><path d="{P["head"]}" fill-rule="evenodd"/></g>'
+    f'<g class="kj-head"><path d="{P["head"]}" fill-rule="evenodd"/>'
+    # Santa hat — shown only in the Christmas season (js/xmas.js adds .xm to <html>)
+    '<g class="kj-hat" transform="translate(12.6,-38.7) rotate(-10)">'
+    '<path d="M-6.4,0.4 C-6,-5 -9,-8.5 -13.5,-9 C-8,-12.5 4,-9 6.6,0.4 Z" style="fill:#c4302b;stroke:none"/>'
+    '<circle cx="-13.8" cy="-9" r="1.9" style="fill:#FAF6F0;stroke:none"/>'
+    '<rect x="-7.4" y="-1.2" width="14.8" height="3.2" rx="1.6" style="fill:#FAF6F0;stroke:none"/></g></g>'
     '</g>'
     '<g class="kj-spark"><path d="M33 -10 L33 -13.5"/><path d="M28.5 -8.5 L26.3 -11"/><path d="M37.5 -8.5 L39.7 -11"/></g>'
     '<g class="kj-fruit"><ellipse cx="33" cy="-2.6" rx="3.4" ry="2.6" fill="#7FAF3A"/>'

@@ -1,3 +1,13 @@
+/* Christmas decorations (js/xmas.js decides itself whether it is the season). Same ?v= as this file. */
+(function () {
+  var cs = document.currentScript;
+  if (!cs) return;
+  var q = cs.src.indexOf('?') > -1 ? cs.src.slice(cs.src.indexOf('?')) : '';
+  var x = document.createElement('script');
+  x.src = new URL('xmas.js' + q, cs.src).href;
+  x.defer = true;
+  document.head.appendChild(x);
+})();
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
