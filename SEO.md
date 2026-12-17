@@ -13,7 +13,7 @@
 
 - [Oink: Kiwi's Пловдив](https://www.oink.bg/biz/kiwis) показва адреса `kiwis.bg` в публичния си резултат. Профилът е означен „Непотвърден“ и показва стар брой отзиви (17 при проверката). Собственикът на профила може да го потвърди и актуализира.
 - [Local Bulgaria: ресторанти в Пловдив](https://localbulgaria.net/en/kategoriya/restoranti/plovdiv?page=2) съдържа Kiwi's с правилните адрес и телефон, но показва стар брой отзиви (48 при проверката). Публичният списък не доказва, че профилът дава кликаем линк към сайта.
-- В сайта вече има връзки към Google Maps, Facebook, Instagram, Glovo и Bolt Food. За обратни връзки провери дали всеки **външен профил** действително сочи към `https://kiwis.bg/` и към каноничното меню. Промяна във външен профил изисква достъп до съответния акаунт.
+- В сайта вече има връзки към Google Maps, Facebook, Instagram, Glovo, Bolt Food и Wolt. За обратни връзки провери дали всеки **външен профил** действително сочи към `https://kiwis.bg/` и към каноничното меню. Промяна във външен профил изисква достъп до съответния акаунт.
 - Няма свързан Google Search Console или Bing Webmaster акаунт в тази работна среда. След deploy подай `https://kiwis.bg/sitemap.xml` и провери индексните отчети и Links в Search Console. Не са създавани или заявявани външни обратни връзки от името на бизнеса.
 
 Техническата настройка следва [указанията на Google за езикови версии](https://developers.google.com/search/docs/specialty/international/localized-versions) и [канонични адреси](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).

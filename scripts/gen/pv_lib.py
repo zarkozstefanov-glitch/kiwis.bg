@@ -4,13 +4,15 @@ from pathlib import Path
 
 CUT = Path("/Users/zarko.stefanov/Kivi's/website/images/cut")
 BOLT_FOOD = "https://food.bolt.eu/en/2128-plovdiv/p/5452989-kiwis/"
+WOLT = "https://wolt.com/bg/bgr/plovdiv/restaurant/kiwi-s"
 GLOVO = "https://glovoapp.com/bg/bg/plovdiv/stores/kiwis-pdv"
 
 
 def delivery_links(extra_cls=""):
     return (f'<div class="delivery-links {extra_cls}" role="group" aria-label="Поръчай с доставка">'
             f'<a class="btn btn--glovo" href="{GLOVO}" target="_blank" rel="noopener" aria-label="Поръчай в Glovo">Glovo</a>'
-            f'<a class="btn btn--bolt" href="{BOLT_FOOD}" target="_blank" rel="noopener" aria-label="Поръчай в Bolt Food">Bolt Food</a></div>')
+            f'<a class="btn btn--bolt" href="{BOLT_FOOD}" target="_blank" rel="noopener" aria-label="Поръчай в Bolt Food">Bolt Food</a>'
+            f'<a class="btn btn--wolt" href="{WOLT}" target="_blank" rel="noopener" aria-label="Поръчай в Wolt">Wolt</a></div>')
 
 
 def e(s):

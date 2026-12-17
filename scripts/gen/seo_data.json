@@ -2,7 +2,7 @@
   "/": {
     "file": "index.html", "en": "/en/", "kind": "home",
     "title": {"bg": "Kiwi’s Пловдив | Протеинова храна, матча и доставка", "en": "Kiwi’s Plovdiv | Protein Food, Matcha & Delivery"},
-    "description": {"bg": "Протеинови порции, бриош сандвичи, салати, десерти и матча в Kiwi’s, Пловдив. Виж менюто с цени и макроси. Ул. Никола Карев 14. Доставка с Glovo и Bolt Food.", "en": "Protein bowls, brioche sandwiches, salads, desserts and matcha at Kiwi’s in Plovdiv. See prices and macros. 14 Nikola Karev St. Glovo and Bolt Food delivery."}
+    "description": {"bg": "Протеинови порции, бриош сандвичи, салати, десерти и матча в Kiwi’s, Пловдив. Виж менюто с цени и макроси. Ул. Никола Карев 14. Доставка с Glovo, Bolt Food и Wolt.", "en": "Protein bowls, brioche sandwiches, salads, desserts and matcha at Kiwi’s in Plovdiv. See prices and macros. 14 Nikola Karev St. Glovo, Bolt Food and Wolt delivery."}
   },
   "/menu": {
     "file": "menu.html", "en": "/en/menu", "kind": "menu",
