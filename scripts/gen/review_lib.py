@@ -12,6 +12,7 @@ DATES = {
     "преди 2 месеца": "2 months ago",
     "преди 2 часа": "2 hours ago",
     "преди 19 часа": "19 hours ago",
+    "преди 21 часа": "21 hours ago",
     "преди 1 ден": "1 day ago",
     **{f"преди {n} дни": f"{n} days ago" for n in (2, 3, 4, 5, 6)},
 }
